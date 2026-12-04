@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Haven - Online Book Store</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6fa;
+    color: #333;
+}
+
+/* Navigation */
+header {
+    background: #172554;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h2 {
+    color: #fbbf24;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+nav a:hover {
+    color: #fbbf24;
+}
+
+/* Home */
+.home {
+    background: linear-gradient(120deg, #172554, #475569);
+    color: white;
+    padding: 80px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.home h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.home p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.home img {
+    width: 280px;
+    border-radius: 15px;
+}
+
+.btn {
+    background: #fbbf24;
+    color: #172554;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    display: inline-block;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: white;
+}
+
+/* Sections */
+section {
+    padding: 55px 7%;
+}
+
+.heading {
+    text-align: center;
+    font-size: 30px;
+    color: #172554;
+    margin-bottom: 30px;
+}
+
+/* Categories */
+.categories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.categories a {
+    background: white;
+    color: #172554;
+    padding: 15px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: 1px solid #ddd;
+}
+
+.categories a:hover {
+    background: #172554;
+    color: white;
+}
+
+/* Books Grid */
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 25px;
+}
+
+.book {
+    background: white;
+    padding: 15px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #ddd;
+    transition: 0.3s;
+}
+
+.book:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px #bbb;
+}
+
+.book img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.book h3 {
+    margin: 12px 0;
+    color: #172554;
+}
+
+.book p {
+    margin: 8px 0;
+}
+
+.price {
+    color: #e67e22;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+/* Offers */
+.offers {
+    background: #dbeafe;
+    text-align: center;
+    border-radius: 12px;
+}
+
+.offers h2 {
+    color: #172554;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.offers p {
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+/* Book Details */
+.details {
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    flex-wrap: wrap;
+    border-radius: 12px;
+}
+
+.details img {
+    width: 220px;
+    border-radius: 10px;
+}
+
+.details-info {
+    max-width: 500px;
+    line-height: 1.8;
+}
+
+.details-info h2 {
+    color: #172554;
+    margin-bottom: 15px;
+}
+
+/* Cart */
+.cart {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 18px;
+    border-bottom: 1px solid #ddd;
+}
+
+.cart-total {
+    text-align: right;
+    padding: 20px;
+    font-size: 22px;
+    color: #172554;
+}
+
+/* Contact */
+.contact {
+    background: #172554;
+    color: white;
+    text-align: center;
+    line-height: 2;
+}
+
+.contact h2 {
+    color: #fbbf24;
+}
+
+/* Footer */
+footer {
+    background: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Responsive */
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 6px;
+    }
+
+    .home {
+        text-align: center;
+        justify-content: center;
+    }
+
+    .home h1 {
+        font-size: 32px;
+    }
+
+    .home img {
+        width: 220px;
+    }
+
+    .cart-item {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+<header>
+    <h2>📚 Book Haven</h2>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#books">Books</a>
+        <a href="#details">Details</a>
+        <a href="#cart">Cart</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- Home Page -->
+<section class="home" id="home">
+
+    <div>
+        <h1>Discover Your Next Favourite Book</h1>
+
+        <p>
+            Welcome to Book Haven! Explore thousands of books
+            from different categories. Read more, learn more
+            and discover a new world through books.
+        </p>
+
+        <a href="#books" class="btn">Explore Books</a>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600"
+         alt="Beautiful library">
+</section>
+
+<!-- Categories -->
+<section>
+    <h2 class="heading">Explore Categories</h2>
+
+    <div class="categories">
+        <a href="#fiction">Fiction</a>
+        <a href="#technology">Technology</a>
+        <a href="#science">Science</a>
+        <a href="#history">History</a>
+        <a href="#selfhelp">Self Help</a>
+    </div>
+</section>
+
+<!-- Books Page -->
+<section id="books">
+
+    <h2 class="heading">Our Popular Books</h2>
+
+    <div class="book-grid">
+
+        <div class="book" id="fiction">
+            <img src="https://covers.openlibrary.org/b/isbn/9780141439518-L.jpg" alt="Pride and Prejudice">
+            <h3>Pride and Prejudice</h3>
+            <p>Author: Jane Austen</p>
+            <p class="price">₹299</p>
+            <a href="#details" class="btn">View Details</a>
+        </div>
+
+        <div class="book" id="technology">
+            <img src="https://covers.openlibrary.org/b/isbn/9780131103627-L.jpg" alt="C Programming">
+            <h3>C Programming</h3>
+            <p>Author: Brian Kernighan</p>
+            <p class="price">₹450</p>
+            <a href="#details" class="btn">View Details</a>
+        </div>
+
+        <div class="book" id="science">
+            <img src="https://covers.openlibrary.org/b/isbn/9780553380163-L.jpg" alt="A Brief History of Time">
+            <h3>A Brief History of Time</h3>
+            <p>Author: Stephen Hawking</p>
+            <p class="price">₹399</p>
+            <a href="#details" class="btn">View Details</a>
+        </div>
+
+        <div class="book" id="history">
+            <img src="https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg" alt="Sapiens">
+            <h3>Sapiens</h3>
+            <p>Author: Yuval Noah Harari</p>
+            <p class="price">₹499</p>
+            <a href="#details" class="btn">View Details</a>
+        </div>
+
+        <div class="book" id="selfhelp">
+            <img src="https://covers.openlibrary.org/b/isbn/9780307474278-L.jpg" alt="The Power of Habit">
+            <h3>The Power of Habit</h3>
+            <p>Author: Charles Duhigg</p>
+            <p class="price">₹350</p>
+            <a href="#details" class="btn">View Details</a>
+        </div>
+
+        <div class="book">
+            <img src="https://covers.openlibrary.org/b/isbn/9780743273565-L.jpg" alt="The Great Gatsby">
+            <h3>The Great Gatsby</h3>
+            <p>Author: F. Scott Fitzgerald</p>
+            <p class="price">₹280</p>
+            <a href="#details" class="btn">View Details</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- Special Offers -->
+<section class="offers">
+    <h2>🎉 Special Book Offers!</h2>
+
+    <p>Get up to 30% OFF on selected best-selling books.</p>
+
+    <a href="#books" class="btn">Explore Offers</a>
+</section>
+
+<!-- Book Details -->
+<section id="details">
+
+    <h2 class="heading">Book Details</h2>
+
+    <div class="details">
+
+        <img src="https://covers.openlibrary.org/b/isbn/9780141439518-L.jpg"
+             alt="Pride and Prejudice">
+
+        <div class="details-info">
+
+            <h2>Pride and Prejudice</h2>
+
+            <p><b>Author:</b> Jane Austen</p>
+            <p><b>Price:</b> ₹299</p>
+            <p><b>Publisher:</b> T. Egerton</p>
+            <p><b>Publication Year:</b> 1813</p>
+
+            <p>
+                <b>Description:</b>
+                Pride and Prejudice is a famous novel about
+                love, family, relationships and social life.
+                It follows the story of Elizabeth Bennet
+                and Mr. Darcy.
+            </p>
+
+            <a href="#cart" class="btn">View Sample Cart</a>
+
+        </div>
+    </div>
+</section>
+
+<!-- Shopping Cart -->
+<section id="cart">
+
+    <h2 class="heading">🛒 Shopping Cart</h2>
+
+    <div class="cart">
+
+        <div class="cart-item">
+            <p>Pride and Prejudice</p>
+            <p>₹299</p>
+        </div>
+
+        <div class="cart-item">
+            <p>C Programming</p>
+            <p>₹450</p>
+        </div>
+
+        <div class="cart-item">
+            <p>The Power of Habit</p>
+            <p>₹350</p>
+        </div>
+
+        <div class="cart-total">
+            <b>Total: ₹1099</b>
+        </div>
+
+        <p style="text-align:center; color:gray;">
+            This is a sample shopping cart design.
+            No actual purchasing or payment is available.
+        </p>
+
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+
+    <h2>Contact Book Haven</h2>
+
+    <p>📍 Address: Vijayawada, Andhra Pradesh</p>
+    <p>📧 Email: bookhaven@gmail.com</p>
+    <p>📞 Phone: +91 9876543210</p>
+    <p>⏰ Working Hours: 9 AM - 8 PM</p>
+
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 Book Haven. All Rights Reserved.</p>
+    <p>Read More | Learn More | Grow More</p>
+</footer>
+
+</body>
+</html>
